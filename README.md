@@ -227,7 +227,7 @@ The ablation suite includes `equal_control`, `no_reliability`, `no_consistency`,
 Temperature scaling adjusts probability confidence without changing the learned classifier weights. A positive temperature is fitted by minimizing validation negative log-likelihood. The implementation operates on clipped log probabilities:
 
 $$
-p_{cal}=\operatorname{softmax}\left(\frac{\log(\operatorname{clip}(p,10^{-12},1))}{T}\right)
+p_{cal}=\mathrm{softmax}\left(\frac{\log(\mathrm{clip}(p,10^{-12},1))}{T}\right)
 $$
 
 The confidence threshold is the 20th percentile of maximum calibrated validation probabilities, targeting approximately 80% validation coverage. When confidence is below the model–seed-specific threshold, the application reports `uncertain`; otherwise it reports the model's predicted class.
