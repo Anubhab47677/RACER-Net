@@ -864,10 +864,25 @@ Respect the original licenses, dataset terms of use, model-weight distribution r
 
 ---
 
+## Author
+
+**Anubhab Samantaray**
+
+- GitHub: [@Anubhab47677](https://github.com/Anubhab47677)
+- LinkedIn: [Anubhab Samantaray](https://www.linkedin.com/in/anubhab-samantaray/)
+
+Computer Science & Engineering — Artificial Intelligence and Machine Learning
+
+---
+
 <div align="center">
 
 **RACER-Net · Multimodal AI Research Prototype**
 
 Built for reproducible experimentation, interpretable model behavior and responsible misinformation screening.
+
+<div align="center">
+
+**If you find this project useful, consider giving the repository a star.**
 
 </div>
