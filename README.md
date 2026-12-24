@@ -247,11 +247,34 @@ Effects are calculated using **uncalibrated probabilities** and the original pre
 
 ## 6. Datasets and experimental protocol
 
-| Dataset | Role in the research | Source |
-| --- | --- | --- |
-| Fakeddit | Primary training, validation and held-out test benchmark | [Fakeddit repository](https://github.com/entitize/Fakeddit) |
-| VERITE | External image–caption verification benchmark; primary comparison uses true and out-of-context samples | [VERITE repository](https://github.com/stevejpapad/image-text-verification) |
-| DGM4 | External multimodal manipulation benchmark | [DGM4 repository](https://github.com/rshaojimmy/DGM4) |
+
+## Dataset Sources
+
+RACER-Net utilizes three multimodal misinformation
+and media manipulation benchmarks:
+
+| Dataset | Research Purpose | Download Source |
+|---|---|---|
+| Fakeddit | Training, validation and independent testing | [Download](https://drive.google.com/drive/folders/1jU7qgDqU1je9Y0PMKJ_f31yXRo5uWGFm) |
+| VERITE | Cross-dataset misinformation evaluation | [Hugging Face](https://huggingface.co/datasets/stefpapad/VERITE) |
+| DGM4 | Independent media manipulation evaluation | [Hugging Face](https://huggingface.co/datasets/rshaojimmy/DGM4) |
+
+### Official Repositories
+
+- Fakeddit: https://github.com/entitize/Fakeddit
+- VERITE: https://github.com/stevejpapad/image-text-verification
+- DGM4: https://github.com/rshaojimmy/DGM4
+
+### Data Availability
+
+The original datasets are not redistributed through
+this repository. Researchers should obtain the datasets
+directly from their official sources and comply with
+the respective access conditions and usage agreements.
+
+VERITE and DGM4 are used exclusively for independent
+evaluation, without fine-tuning or retraining on
+their samples.
 
 ### Experimental design
 
