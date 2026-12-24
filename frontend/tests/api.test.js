@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateInput,predict,health,catalog,report,pct,effect,MAX_BYTES} from '../src/services/api.js';
+const file = new File(['image bytes'],'sample.png',{type:'image/png'});
+const good={file,text:' caption ',model:'racer_full',seed:42};
+test('valid input and supported model seeds',()=>{assert.equal(validateInput(file,'caption','racer_full',2026),null);assert.equal(validateInput(file,'caption','equal',42),null);assert.match(validateInput(file,'caption','equal',123),/Unsupported/)});
+test('rejects empty and oversized image',()=>{assert.match(validateInput(null,'caption','equal',42),/image/);assert.match(validateInput({size:MAX_BYTES+1,type:'image/png'},'caption','equal',42),/10 MiB/)});
+test('rejects unsupported format and caption',()=>{assert.match(validateInput({size:1,type:'image/gif'},'caption','equal',42),/JPEG/);assert.match(validateInput(file,' ','equal',42),/Caption/);assert.match(validateInput(file,'a'.repeat(4001),'equal',42),/Caption/)});
+test('prediction sends multipart form with backend field names',async t=>{t.mock.method(globalThis,'fetch',async(url,options)=>{assert.match(url,/\/api\/predict$/);assert.equal(options.method,'POST');assert.equal(options.body.get('image').name,'sample.png');assert.equal(options.body.get('text'),'caption');assert.equal(options.body.get('model'),'racer_full');assert.equal(options.body.get('seed'),'42');assert.equal(options.headers,undefined);return Response.json({prediction:'uncertain'})});assert.equal((await predict(good)).prediction,'uncertain')});
+test('health and catalog use API endpoints',async t=>{t.mock.method(globalThis,'fetch',async url=>Response.json({url}));assert.match((await health()).url,/\/api\/health$/);assert.match((await catalog()).url,/\/api\/research\/reports$/);assert.match((await report('calibration')).url,/\/api\/research\/reports\/calibration$/)});
+test('API errors surface server message',async t=>{t.mock.method(globalThis,'fetch',async()=>Response.json({detail:'Unsupported model/seed combination'},{status:422}));await assert.rejects(predict(good),/Unsupported model/)});
+test('non-JSON response handled',async t=>{t.mock.method(globalThis,'fetch',async()=>new Response('bad gateway',{status:502}));await assert.rejects(health(),/HTTP 502/)});
+test('format confidence and signed occlusion correctly',()=>{assert.equal(pct(.754),'75.4%');assert.equal(effect(-.12),'-12.0 pp');assert.equal(effect(.18),'+18.0 pp');assert.equal(pct(null),'Unavailable')});

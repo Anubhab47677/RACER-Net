@@ -1,0 +1,32 @@
+{
+    "B4D_Equal_Fusion_42": {
+        "temperature": 1.4744970510169035,
+        "confidence_threshold": 0.7578163743019104,
+        "target_validation_coverage": 0.8
+    },
+    "B4D_Equal_Fusion_123": {
+        "temperature": 1.5578839519412884,
+        "confidence_threshold": 0.7542537450790405,
+        "target_validation_coverage": 0.8
+    },
+    "B4D_Equal_Fusion_2026": {
+        "temperature": 1.778493929791707,
+        "confidence_threshold": 0.7496678829193115,
+        "target_validation_coverage": 0.8
+    },
+    "racer_full_42": {
+        "temperature": 1.5195921401921555,
+        "confidence_threshold": 0.7474957704544067,
+        "target_validation_coverage": 0.8
+    },
+    "racer_full_123": {
+        "temperature": 1.2699650672776674,
+        "confidence_threshold": 0.7431784868240356,
+        "target_validation_coverage": 0.8
+    },
+    "racer_full_2026": {
+        "temperature": 2.0270528324846144,
+        "confidence_threshold": 0.7782695293426514,
+        "target_validation_coverage": 0.8
+    }
+}

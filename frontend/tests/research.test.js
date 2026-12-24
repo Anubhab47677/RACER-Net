@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {validateReport,metricOptions,initialFilters,filterRows,barData,riskSeries,format} from '../src/services/research.js';
+const sample={report:'cross_dataset_f1',columns:['model','primary_test','verite'],row_count:2,rows:[{model:'racer_full',primary_test:.8,verite:null},{model:'B4D_Equal_Fusion',primary_test:.7,verite:null}]};
+test('validates exact report schema',()=>{assert.equal(validateReport(sample,sample.report),sample);assert.throws(()=>validateReport({...sample,row_count:3},sample.report));assert.throws(()=>validateReport(sample,'risk_coverage'));});
+test('metric options ignore missing and nonnumeric values',()=>assert.deepEqual(metricOptions(sample.report,sample),['primary_test']));
+test('filters and chart values preserve real rows',()=>{assert.equal(filterRows(sample.rows,{model:'racer_full'}).length,1);assert.equal(barData(sample.rows,'primary_test',['model'])[0].value,.8);assert.equal(barData(sample.rows,'verite',['model']).length,0)});
+test('risk curves separate seeds and sort by coverage',()=>{const rows=[{dataset:'primary_test',seed:42,model:'racer_full',coverage:1,risk:.2},{dataset:'primary_test',seed:42,model:'racer_full',coverage:.5,risk:.1},{dataset:'primary_test',seed:123,model:'racer_full',coverage:1,risk:.3}];assert.deepEqual(initialFilters('risk_coverage',rows),{dataset:'primary_test',seed:'42'});assert.equal(riskSeries(rows).length,2);assert.deepEqual(riskSeries(rows)[0].points,[[.5,.1],[1,.2]])});
+test('percentage points are not multiplied again',()=>{assert.equal(format(2.5,'difference_pp'),'2.50 pp');assert.equal(format(null,'risk'),'—')});

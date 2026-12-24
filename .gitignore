@@ -1,0 +1,53 @@
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Frontend dependencies and build
+node_modules/
+frontend/dist/
+.vite/
+
+# Trained model artifacts
+models/checkpoints/
+models/encoders/
+models/scalers/
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.safetensors
+*.bin
+
+# Datasets and private predictions
+data/
+datasets/
+RACER-Net-private/
+*.npy
+*.npz
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.zip
+*.bak
+*.bak.*
+scaler_repair/
+
+# Editor and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

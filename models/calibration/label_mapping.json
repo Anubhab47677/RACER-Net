@@ -1,0 +1,9 @@
+{
+    "primary_fake_label": 0,
+    "primary_real_label": 1,
+    "mapping_evidence": "Fakeddit original 2_way_label retained: 0=fake, 1=true; verified against raw split IDs.",
+    "evaluation_mapping": {
+        "real": 0,
+        "fake": 1
+    }
+}
